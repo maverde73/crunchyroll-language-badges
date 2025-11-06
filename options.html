@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" id="html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="optionsTitle">Crunchyroll Badge - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 data-i18n="headerTitle">🎌 Crunchyroll Badge - Configuration</h1>
+      <p class="subtitle" data-i18n="headerSubtitle">Choose up to 3 audio languages to display badges for</p>
+    </header>
+
+    <main>
+      <div class="info-box">
+        <svg class="info-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+        <span data-i18n="infoBoxText">Badges will appear on anime cards that have audio available in the selected languages</span>
+      </div>
+
+      <section class="languages-section">
+        <h2 data-i18n="sectionLanguages">Audio Languages</h2>
+        <p class="help-text" data-i18n="helpTextMaxLanguages">Select up to 3 languages</p>
+
+        <div class="languages-grid">
+          <label class="language-option">
+            <input type="checkbox" name="language" value="it-IT" data-label="ITA" data-flag="🇮🇹">
+            <span class="language-label">
+              <span class="flag">🇮🇹</span>
+              <span class="language-name">Italiano</span>
+              <span class="badge-preview badge-preview--it">ITA</span>
+            </span>
+          </label>
+
+          <label class="language-option">
+            <input type="checkbox" name="language" value="en-US" data-label="ENG" data-flag="🇺🇸">
+            <span class="language-label">
+              <span class="flag">🇺🇸</span>
+              <span class="language-name">English</span>
+              <span class="badge-preview badge-preview--en">ENG</span>
+            </span>
+          </label>
+
+          <label class="language-option">
+            <input type="checkbox" name="language" value="es-ES" data-label="ESP" data-flag="🇪🇸">
+            <span class="language-label">
+              <span class="flag">🇪🇸</span>
+              <span class="language-name">Español (España)</span>
+              <span class="badge-preview badge-preview--es">ESP</span>
+            </span>
+          </label>
+
+          <label class="language-option">
+            <input type="checkbox" name="language" value="es-419" data-label="LAT" data-flag="🌎">
+            <span class="language-label">
+              <span class="flag">🌎</span>
+              <span class="language-name">Español (LATAM)</span>
+              <span class="badge-preview badge-preview--latam">LAT</span>
+            </span>
+          </label>
+
+          <label class="language-option">
+            <input type="checkbox" name="language" value="de-DE" data-label="DEU" data-flag="🇩🇪">
+            <span class="language-label">
+              <span class="flag">🇩🇪</span>
+              <span class="language-name">Deutsch</span>
+              <span class="badge-preview badge-preview--de">DEU</span>
+            </span>
+          </label>
+
+          <label class="language-option">
+            <input type="checkbox" name="language" value="fr-FR" data-label="FRA" data-flag="🇫🇷">
+            <span class="language-label">
+              <span class="flag">🇫🇷</span>
+              <span class="language-name">Français</span>
+              <span class="badge-preview badge-preview--fr">FRA</span>
+            </span>
+          </label>
+
+          <label class="language-option">
+            <input type="checkbox" name="language" value="pt-BR" data-label="POR" data-flag="🇧🇷">
+            <span class="language-label">
+              <span class="flag">🇧🇷</span>
+              <span class="language-name">Português (BR)</span>
+              <span class="badge-preview badge-preview--pt">POR</span>
+            </span>
+          </label>
+
+          <label class="language-option">
+            <input type="checkbox" name="language" value="ja-JP" data-label="JAP" data-flag="🇯🇵">
+            <span class="language-label">
+              <span class="flag">🇯🇵</span>
+              <span class="language-name">日本語</span>
+              <span class="badge-preview badge-preview--ja">JAP</span>
+            </span>
+          </label>
+
+          <label class="language-option">
+            <input type="checkbox" name="language" value="ru-RU" data-label="RUS" data-flag="🇷🇺">
+            <span class="language-label">
+              <span class="flag">🇷🇺</span>
+              <span class="language-name">Русский</span>
+              <span class="badge-preview badge-preview--ru">RUS</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="validation-message" id="validationMessage" style="display: none;" data-i18n="warningMaxLanguages">
+          ⚠️ You can select up to 3 languages
+        </div>
+      </section>
+
+      <section class="preview-section">
+        <h3 data-i18n="previewTitle">Badge Preview</h3>
+        <div class="badge-preview-container" id="badgePreview">
+          <p class="no-selection" data-i18n="previewNoSelection">Select at least one language to see the preview</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <button id="saveButton" class="btn btn-primary">
+        <span class="btn-text" data-i18n="buttonSave">Save Settings</span>
+        <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+      </button>
+
+      <button id="resetButton" class="btn btn-secondary">
+        <span class="btn-text" data-i18n="buttonReset">Reset to Default</span>
+      </button>
+
+      <div id="statusMessage" class="status-message"></div>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

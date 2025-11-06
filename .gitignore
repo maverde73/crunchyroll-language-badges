@@ -1,0 +1,29 @@
+# Test files
+test-*.js
+test-*.png
+*.log
+
+# Node modules
+node_modules/
+package-lock.json
+package.json
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.zip
+dist/
+build/
+
+# Temporary files
+*.tmp
+.cache/
